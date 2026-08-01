@@ -1,0 +1,791 @@
+/* ================================
+   iPhone 17 Pro Max Prank - Phase 1
+   Landing Screen Styles
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: #05050a;
+}
+
+/* ---------- Animated Background ---------- */
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a2e);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- Particles Canvas ---------- */
+#particles-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---------- Confetti Canvas (Phase 7) ---------- */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+}
+
+/* ---------- Screens ---------- */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* ---------- Glass Popup ---------- */
+.glass-popup {
+  position: relative;
+  width: min(90vw, 420px);
+  padding: 48px 32px 36px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  text-align: center;
+  color: #fff;
+  animation: popupEnter 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+  overflow: visible;
+}
+
+@keyframes popupEnter {
+  0%   { opacity: 0; transform: scale(0.85) translateY(30px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.popup-glow {
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(120, 120, 255, 0.45), transparent 70%);
+  filter: blur(20px);
+  z-index: -1;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+  50%      { opacity: 1;   transform: translateX(-50%) scale(1.15); }
+}
+
+.popup-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  letter-spacing: 0.3px;
+}
+
+.popup-subtitle {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 34px;
+  line-height: 1.5;
+}
+
+.highlight {
+  background: linear-gradient(90deg, #ffd700, #fff6c8, #ffd700);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+/* ---------- Buttons ---------- */
+.popup-buttons {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  min-height: 64px;
+}
+
+.btn {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 16px 38px;
+  border-radius: 16px;
+  color: #fff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+/* 3D YES Button */
+.btn-yes {
+  background: linear-gradient(145deg, #34d399, #059669);
+  box-shadow:
+    0 6px 0 #047857,
+    0 10px 20px rgba(5, 150, 105, 0.5);
+}
+
+.btn-yes:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 0 #047857,
+    0 14px 26px rgba(5, 150, 105, 0.6);
+}
+
+.btn-yes:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #047857,
+    0 4px 10px rgba(5, 150, 105, 0.5);
+}
+
+/* Escaping NO Button */
+.btn-no {
+  background: linear-gradient(145deg, #f87171, #dc2626);
+  box-shadow:
+    0 6px 0 #b91c1c,
+    0 10px 20px rgba(220, 38, 38, 0.4);
+  position: relative;
+  transition: transform 0.18s ease, left 0.18s ease, top 0.18s ease;
+}
+
+.btn-no.escaping {
+  position: fixed;
+}
+
+.popup-hint {
+  margin-top: 26px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .glass-popup {
+    padding: 40px 22px 30px;
+  }
+  .popup-title {
+    font-size: 1.25rem;
+  }
+  .btn {
+    padding: 14px 28px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ================================
+   Phase 2: 3D iPhone Screen
+================================= */
+#phone-screen {
+  flex-direction: column;
+  gap: 18px;
+}
+
+#iphone-3d-container {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#iphone-3d-container:active {
+  cursor: grabbing;
+}
+
+#iphone-3d-container canvas {
+  display: block;
+}
+
+.drag-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.9rem;
+  letter-spacing: 0.4px;
+  animation: hintFade 2.4s ease-in-out infinite;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+@keyframes hintFade {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.9; }
+}
+
+/* ================================
+   Phase 3: Unlock / Face ID
+================================= */
+.tap-hint {
+  position: absolute;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  animation: hintFade 2s ease-in-out infinite;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.tap-hint.hidden,
+.drag-hint.hidden {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.faceid-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.faceid-overlay.active {
+  display: flex;
+  opacity: 1;
+}
+
+.faceid-frame {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  border-radius: 32px;
+}
+
+.corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  transition: border-color 0.4s ease;
+}
+
+.corner-tl { top: 0; left: 0; border-right: none; border-bottom: none; border-top-left-radius: 16px; }
+.corner-tr { top: 0; right: 0; border-left: none; border-bottom: none; border-top-right-radius: 16px; }
+.corner-bl { bottom: 0; left: 0; border-right: none; border-top: none; border-bottom-left-radius: 16px; }
+.corner-br { bottom: 0; right: 0; border-left: none; border-top: none; border-bottom-right-radius: 16px; }
+
+.faceid-overlay.success .corner {
+  border-color: #34d399;
+}
+
+.scan-line {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #66f0ff, transparent);
+  box-shadow: 0 0 12px 2px rgba(102, 240, 255, 0.8);
+  top: 10px;
+  animation: scanMove 1.3s ease-in-out infinite;
+}
+
+.faceid-overlay.success .scan-line {
+  display: none;
+}
+
+@keyframes scanMove {
+  0%   { top: 10px; }
+  50%  { top: 140px; }
+  100% { top: 10px; }
+}
+
+.checkmark {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 70px;
+  height: 70px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.faceid-overlay.success .checkmark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkmark-circle {
+  fill: none;
+  stroke: #34d399;
+  stroke-width: 3;
+  stroke-dasharray: 145;
+  stroke-dashoffset: 145;
+}
+
+.faceid-overlay.success .checkmark-circle {
+  animation: circleDraw 0.5s ease-out forwards;
+}
+
+.checkmark-check {
+  fill: none;
+  stroke: #34d399;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+}
+
+.faceid-overlay.success .checkmark-check {
+  animation: checkDraw 0.35s ease-out 0.35s forwards;
+}
+
+@keyframes circleDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes checkDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+.faceid-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* ================================
+   Phase 6: Gold Back Message
+================================= */
+.flip-btn {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 10px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.flip-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.flip-btn:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+.flip-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.back-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  z-index: 4;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.back-message.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.back-line {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: linear-gradient(90deg, #b8860b, #ffe27a, #d4af37, #ffe27a, #b8860b);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 3s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 100, 0.55));
+}
+
+@keyframes goldShimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.back-line-hi {
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.gorib-word {
+  font-style: italic;
+}
+
+.back-line-sub {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 2px;
+}
+
+.back-line-model {
+  font-size: 1.5rem;
+}
+
+/* ================================
+   Phase 4: Home Screen
+================================= */
+#home-screen {
+  background: radial-gradient(ellipse at 50% -10%, #2a2a55 0%, #0a0a14 55%, #050508 100%);
+}
+
+.phone-frame {
+  position: relative;
+  width: min(100vw, 430px);
+  height: min(100vh, 932px);
+  border-radius: 54px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 15%, rgba(120, 100, 255, 0.35), transparent 55%),
+    radial-gradient(circle at 75% 85%, rgba(255, 190, 90, 0.18), transparent 50%),
+    linear-gradient(160deg, #14141f 0%, #0b0b12 60%, #060609 100%);
+  box-shadow:
+    0 0 0 8px #1c1c22,
+    0 30px 70px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 480px) {
+  .phone-frame {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* ---- Status Bar ---- */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 26px 4px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  z-index: 3;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---- Dynamic Island ---- */
+.home-island {
+  width: 90px;
+  height: 26px;
+  background: #000;
+  border-radius: 20px;
+  margin: 6px auto 0;
+  z-index: 3;
+}
+
+/* ---- App Grid ---- */
+.app-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 10px;
+  padding: 34px 22px 10px;
+  align-content: start;
+}
+
+.app-icon {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.icon-bg {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.15s ease;
+}
+
+.app-icon:active .icon-bg {
+  transform: scale(0.9);
+}
+
+.app-label {
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Individual app icon colors */
+.icon-photos   { background: conic-gradient(from 180deg, #ffd60a, #ff375f, #bf5af2, #0a84ff, #30d158, #ffd60a); }
+.icon-clock    { background: linear-gradient(145deg, #2c2c2e, #0a0a0a); }
+.icon-appstore { background: linear-gradient(145deg, #0a84ff, #0040dd); }
+.icon-wallet   { background: linear-gradient(145deg, #1c1c1e, #000); }
+.icon-settings { background: linear-gradient(145deg, #8e8e93, #48484a); }
+.icon-mail     { background: linear-gradient(145deg, #64d2ff, #0a84ff); }
+.icon-phone    { background: linear-gradient(145deg, #30d158, #248a3d); }
+.icon-safari   { background: linear-gradient(145deg, #eaf6ff, #cfe9ff); }
+.icon-camera   { background: linear-gradient(145deg, #3a3a3c, #0a0a0a); }
+.icon-music    { background: linear-gradient(145deg, #fa233b, #b0193f); }
+
+/* ---- Dock ---- */
+.dock {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 0 14px 10px;
+  padding: 12px 14px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.dock-icon .app-label {
+  display: none;
+}
+
+/* ---- Home Indicator ---- */
+.home-indicator {
+  width: 134px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.85);
+  margin: 8px auto 10px;
+}
+
+/* ================================
+   Phase 5: App Popup / Loading / Funny Message
+================================= */
+.app-popup,
+.app-loading,
+.app-funny {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.app-popup.active,
+.app-loading.active,
+.app-funny.active {
+  display: flex;
+  opacity: 1;
+}
+
+/* ---- App Confirm Popup ---- */
+.app-popup {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.app-popup-card {
+  width: 100%;
+  max-width: 300px;
+  padding: 30px 24px 24px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: popupEnter 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.app-popup-text {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+.app-popup-buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+.btn.small {
+  padding: 11px 26px;
+  font-size: 0.9rem;
+  border-radius: 12px;
+}
+
+/* ---- Loading Screen ---- */
+.app-loading {
+  flex-direction: column;
+  gap: 18px;
+  background: rgba(8, 8, 14, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.loading-icon {
+  font-size: 3rem;
+  animation: loadingBounce 1s ease-in-out infinite;
+}
+
+@keyframes loadingBounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.loading-bar-track {
+  width: 200px;
+  height: 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #34d399, #0a84ff);
+  transition: width 0.15s ease-out;
+}
+
+.loading-percent {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ---- Funny Result Screen ---- */
+.app-funny {
+  flex-direction: column;
+  gap: 16px;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 90, 90, 0.25), transparent 60%),
+    rgba(8, 8, 14, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+.funny-emoji {
+  font-size: 3.4rem;
+  animation: popupEnter 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.funny-message {
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+#funny-back-btn {
+  margin-top: 8px;
+}
+
+/* ================================
+   Phase 7: Final Polish
+================================= */
+
+/* Safe-area support for notch devices (mobile) */
+.status-bar {
+  padding-top: max(16px, env(safe-area-inset-top));
+}
+
+.home-indicator {
+  margin-bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 480px) {
+  .phone-frame {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Prevent accidental text selection / callout on long-press (mobile prank UX) */
+button, .app-icon, .flip-btn {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Extra polish: soften scrollbar / avoid any accidental scroll flash */
+::-webkit-scrollbar {
+  display: none;
+}
